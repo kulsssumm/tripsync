@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TripSync
 
-## Getting Started
+One trip everyone can say yes to. Friends open the app on their own phones and add their free dates, budget, wishlist and dealbreakers. TripSync finds the best dates for the group and builds one day-by-day itinerary, with a reason for every stop.
 
-First, run the development server:
+## How it works
+
+The decisions are made by plain, testable code in `lib/engine.ts`. AI only reads free-text wishes and explains the result, so the same answers always produce the same plan.
+
+- **Dates:** scores every possible start date and ranks windows by how many friends are free for the whole trip.
+- **Budget:** plans to the lowest budget in the group, so nobody overspends. Shows who has room to upgrade.
+- **Fairness:** guarantees each friend their highest-ranked pick that the whole group can accept, then fills by group votes. A fairness meter shows how much of each person's list made it.
+- **Dealbreakers:** activities that clash with anyone's dealbreaker stay off the group plan and are listed as side-plan options for the friends who want them.
+- **Itinerary:** groups stops by neighborhood, spaces out full-day trips, and explains each stop under "Why this?".
+- **AI (optional):** Claude parses free-text wishes ("a beach day") and writes a short summary of the trade-offs. Everything has a scripted fallback, so no API key is required.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Try the sample trip on the home page, or create a trip and share the code.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Testing with phones on the same Wi-Fi
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open the "Network" address printed in the terminal (for example `http://192.168.1.20:3000`) on each phone. Data is stored in `~/.tripsync/` on your laptop.
 
-## Learn More
+### Sharing with friends anywhere
 
-To learn more about Next.js, take a look at the following resources:
+1. Push to GitHub and import the repo in Vercel.
+2. In Vercel, open **Storage**, create an **Upstash Redis** database and connect it to the project, then redeploy.
+3. Optional: add `ANTHROPIC_API_KEY` under Environment Variables to turn on Claude.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See `.env.example`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js, React, TypeScript, Tailwind CSS v4, Zod, Upstash Redis (REST), Anthropic SDK.
